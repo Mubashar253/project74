@@ -24,3 +24,60 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Neon Flicker Effect for Name */
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow:
+      0 0 5px #fff,
+      0 0 10px #fff,
+      0 0 20px #ff00de,
+      0 0 40px #ff00de,
+      0 0 80px #ff00de;
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.3;
+    text-shadow: none;
+  }
+}
+
+.neon-text {
+  color: #fff;
+  animation: flicker 2.5s infinite alternate;
+}
+
+/* Bulb Blinking Effect */
+@keyframes bulb {
+  0%, 100% { opacity: 1; color: #facc15; }
+  50% { opacity: 0.2; color: #a16207; }
+}
+
+.animate-bulb {
+  animation: bulb 1.5s infinite;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bulb animation */
+@keyframes bulbGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px yellow); opacity: 1; }
+  50% { filter: drop-shadow(0 0 2px yellow); opacity: 0.5; }
+}
+.animate-bulb {
+  animation: bulbGlow 2s infinite;
+}
+
+/* Name flicker effect */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; text-shadow: 0 0 20px #00ff99, 0 0 40px #00ff99; }
+  20%, 24%, 55% { opacity: 0.3; text-shadow: none; }
+}
+.flicker {
+  animation: flicker 3s infinite;
+  color: #00ff99;
+}
